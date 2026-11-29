@@ -153,8 +153,8 @@ private boolean valid() {
         txtAlamat = new javax.swing.JTextField();
         btnTambah = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
-        btnUbah = new javax.swing.JButton();
         btnReset = new javax.swing.JButton();
+        btnUbah1 = new javax.swing.JButton();
         lblCari = new javax.swing.JLabel();
         txtCari = new javax.swing.JTextField();
         btnCari = new javax.swing.JButton();
@@ -261,15 +261,15 @@ private boolean valid() {
         pnlFormPelanggan.add(btnHapus);
         btnHapus.setBounds(535, 32, 95, 28);
 
-        btnUbah.setText("Ubah");
-        btnUbah.addActionListener(this::btnUbahActionPerformed);
-        pnlFormPelanggan.add(btnUbah);
-        btnUbah.setBounds(435, 65, 95, 28);
-
         btnReset.setText("Reset");
         btnReset.addActionListener(this::btnResetActionPerformed);
         pnlFormPelanggan.add(btnReset);
         btnReset.setBounds(535, 65, 95, 28);
+
+        btnUbah1.setText("Ubah");
+        btnUbah1.addActionListener(this::btnUbah1ActionPerformed);
+        pnlFormPelanggan.add(btnUbah1);
+        btnUbah1.setBounds(435, 65, 95, 28);
 
         jPanel2.add(pnlFormPelanggan);
         pnlFormPelanggan.setBounds(24, 84, 645, 140);
@@ -450,31 +450,6 @@ private boolean valid() {
     }
     }//GEN-LAST:event_btnHapusActionPerformed
 
-    private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
-        int r = tblPelanggan.getSelectedRow();
-    if (r < 0) {
-        JOptionPane.showMessageDialog(this, "Pilih data pelanggan di tabel terlebih dahulu.");
-        return;
-    }
-    if (!valid()) return;
-    String kode = model.getValueAt(r, 0).toString();
-    String sql = "UPDATE pelanggan SET nama = ?, telepon = ?, alamat = ? WHERE kode_pelanggan = ?";
-    try (Connection conn = Koneksi.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        ps.setString(1, txtNama.getText().trim());
-        ps.setString(2, txtTelepon.getText().trim());
-        ps.setString(3, txtAlamat.getText().trim());
-        ps.setString(4, kode);
-        ps.executeUpdate();
-        loadPelangganFromDB();
-        muatTabel(daftarPelanggan);
-        resetForm();
-        JOptionPane.showMessageDialog(this, "Data pelanggan berhasil diubah.");
-    } catch (SQLException ex) {
-        JOptionPane.showMessageDialog(this, "Gagal mengubah pelanggan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-    }
-    }//GEN-LAST:event_btnUbahActionPerformed
-
     private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
         txtCari.setText("");
     loadPelangganFromDB();
@@ -509,6 +484,10 @@ private boolean valid() {
     this.dispose();
     }//GEN-LAST:event_btnSupplierActionPerformed
 
+    private void btnUbah1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbah1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnUbah1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -540,7 +519,7 @@ private boolean valid() {
     private javax.swing.JButton btnReset;
     private javax.swing.JButton btnSupplier;
     private javax.swing.JButton btnTambah;
-    private javax.swing.JButton btnUbah;
+    private javax.swing.JButton btnUbah1;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
